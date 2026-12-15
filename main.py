@@ -1,6 +1,7 @@
-import os
+"""Kitchen Belle: a weighable beginner perfume recipe from public notes."""
+import pathlib
 
-TEXT = (
+RECIPE = (
     "Kitchen Belle, an inspired-by blend (15g concentrate + 85g alcohol = 100g). "
     "Top: blackcurrant 1.5g, pear 2g. Heart: iris 2g, jasmine 2.5g, orange "
     "blossom 2g. Base: praline 2g, vanilla 1.5g, patchouli 0.5g, tonka bean 1g "
@@ -15,11 +16,11 @@ TEXT = (
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+def pour_recipe() -> None:
+    out = pathlib.Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(RECIPE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    pour_recipe()
